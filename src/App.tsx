@@ -59,7 +59,7 @@ export default function App() {
       <div className="interior">
         <aside className={directoryOpen ? "directory" : "directory collapsed"}>
           <div className="directory-head"><div><small>THE HOUSE DIRECTORY</small><h2>Find a Room</h2></div><button className="toggle" onClick={() => setDirectoryOpen(!directoryOpen)} aria-label="Toggle directory">{directoryOpen ? "‹" : "›"}</button></div>
-          {directoryOpen && <nav aria-label="House rooms">{wings.filter((wing) => wing !== "The Keeper’s Private Quarters" && wing !== "House Services").map((wing) => <section className="wing" key={wing}><h3>{wing}</h3>{rooms.filter((item) => item.wing === wing).map((item) => <RoomButton key={item.id} room={item} active={activeRoom === item.id} onClick={() => setActiveRoom(item.id)} />)}</section>)}</nav>}
+          {directoryOpen && <nav aria-label="House rooms">{wings.filter((wing) => wing !== "The Keeper’s Private Quarters" && wing !== "House Services").map((wing) => <section className="wing" key={wing}><h3>{wing}</h3>{rooms.filter((item) => item.wing === wing).map((item) => <RoomButton key={item.id} room={item} active={activeRoom === item.id} onClick={() => item.id === "entrance" ? setEntered(false) : setActiveRoom(item.id)} />)}</section>)}</nav>}
           <p className="rail-note">A HOUSE OF MANY DOORS<br /><em>Take your time. There is no correct order.</em></p>
         </aside>
         <main className="room-stage">
@@ -89,6 +89,3 @@ function Directory({ onOpen }: { onOpen: (id: string) => void }) {
   </div>;
 }
 
-function RoomIntroduction({ room }: { room: Room }) {
-  return <section className="room-content"><p className="chapter">{room.wing.toUpperCase()} · {room.private ? "PRIVATE QUARTERS" : "THE COLLECTION"}</p><div className="insignia">{room.symbol}</div><h1>{room.name}</h1><p className="room-intro">{room.description}</p><div className="ornament">✧ ━━━━━ ❦ ━━━━━ ✧</div><p className="restoration-note">{room.private ? "This is a Keeper-only destination. Its access controls and private workspaces will be connected after the existing permissions and data model have been audited." : "This room is part of the new architectural plan. Its existing records and interactions will be restored into a new room design after the source inventory is complete."}</p><small className="micro">THE ARCHITECTURAL REBUILD · FOUNDATION PHASE</small></section>;
-}
