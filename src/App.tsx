@@ -75,7 +75,7 @@ function Directory({ onOpen }: { onOpen: (id: string) => void }) {
   return <div className="directory-welcome">
     <div className="welcome-title"><p className="chapter">THE GRAND DIRECTORY · A GUIDE TO THE ESTATE</p><h1>Every curiosity<br /><em>has its place.</em></h1><p className="room-intro">Beyond the entrance lie libraries, galleries, private collections, correspondence rooms, and quieter corners. Choose a wing to begin wandering.</p></div>
     <div className="engraving">❦ <i /> ✧ <i /> ❦</div>
-    {wings.filter((wing) => wing !== "The Keeper Private Quarters" && wing !== "House Services").map((wing, index) => <section className="wing-entry" key={wing}><span className="wing-number">{String(index + 1).padStart(2, "0")}</span><div><h2>{wing}</h2><p>A collection of rooms to explore</p><div className="door-list">{rooms.filter((item) => item.wing === wing && !item.system).map((item) => <button key={item.id} onClick={() => onOpen(item.id)}><span>{item.symbol}</span>{item.name}<b>↗</b></button>)}</div></div></section>)}
+    {wings.filter((wing) => wing !== "The Keeper’s Private Quarters" && wing !== "House Services").map((wing, index) => <section className="wing-entry" key={wing}><span className="wing-number">{String(index + 1).padStart(2, "0")}</span><div><h2>{wing}</h2><p>A collection of rooms to explore</p><div className="door-list">{rooms.filter((item) => item.wing === wing && !item.system).map((item) => <button key={item.id} onClick={() => onOpen(item.id)}><span>{item.symbol}</span>{item.name}<b>↗</b></button>)}</div></div></section>)}
     <p className="bottom-note">✧ Some doors are being carefully restored before they open again. ✧</p>
   </div>;
 }
