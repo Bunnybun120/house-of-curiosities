@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { rooms, wings, type Room } from "./rooms";
 import { VisitorRoom } from "./rooms/VisitorRooms";
+import { SignatureRoom } from "./rooms/SignatureRooms";
 
 type Theme = "candlelight" | "daylight" | "twilight" | "observatory";
 const themes: Theme[] = ["candlelight", "daylight", "twilight", "observatory"];
@@ -58,12 +59,12 @@ export default function App() {
       <div className="interior">
         <aside className={directoryOpen ? "directory" : "directory collapsed"}>
           <div className="directory-head"><div><small>THE HOUSE DIRECTORY</small><h2>Find a Room</h2></div><button className="toggle" onClick={() => setDirectoryOpen(!directoryOpen)} aria-label="Toggle directory">{directoryOpen ? "‹" : "›"}</button></div>
-          {directoryOpen && <nav aria-label="House rooms">{wings.map((wing) => <section className="wing" key={wing}><h3>{wing}</h3>{rooms.filter((item) => item.wing === wing).map((item) => <RoomButton key={item.id} room={item} active={activeRoom === item.id} onClick={() => setActiveRoom(item.id)} />)}</section>)}</nav>}
+          {directoryOpen && <nav aria-label="House rooms">{wings.filter((wing) => wing !== "The Keeper’s Private Quarters" && wing !== "House Services").map((wing) => <section className="wing" key={wing}><h3>{wing}</h3>{rooms.filter((item) => item.wing === wing).map((item) => <RoomButton key={item.id} room={item} active={activeRoom === item.id} onClick={() => setActiveRoom(item.id)} />)}</section>)}</nav>}
           <p className="rail-note">A HOUSE OF MANY DOORS<br /><em>Take your time. There is no correct order.</em></p>
         </aside>
         <main className="room-stage">
           <div className="room-kicker"><span>THE HOUSE OF COLLECTED CURIOSITIES</span><span>{room.wing.toUpperCase()}</span></div>
-          {activeRoom === "directory" ? <Directory onOpen={setActiveRoom} /> : ["message-board", "little-lantern-cafe", "chatroom", "reading-room"].includes(activeRoom) ? <VisitorRoom roomId={activeRoom} /> : <RoomIntroduction room={room} />}
+          {activeRoom === "directory" ? <Directory onOpen={setActiveRoom} /> : ["message-board", "little-lantern-cafe", "chatroom", "reading-room"].includes(activeRoom) ? <VisitorRoom roomId={activeRoom} /> : <SignatureRoom room={room} />}
         </main>
       </div>
       <footer className="footer"><span>ESTABLISHED IN PERPETUITY</span><span>✧ A LIVING ARCHIVE ✧</span><span>THE COLLECTOR'S ESTATE</span></footer>
@@ -83,7 +84,7 @@ function Directory({ onOpen }: { onOpen: (id: string) => void }) {
   return <div className="directory-welcome">
     <div className="welcome-title"><p className="chapter">THE GRAND DIRECTORY · A GUIDE TO THE ESTATE</p><h1>Every curiosity<br /><em>has its place.</em></h1><p className="room-intro">Beyond the entrance lie libraries, galleries, private collections, correspondence rooms, and quieter corners. Choose a wing to begin wandering.</p></div>
     <div className="engraving">❦ <i /> ✧ <i /> ❦</div>
-    {wings.filter((wing) => wing !== "The Keeper’s Private Quarters" && wing !== "House Services").map((wing, index) => <section className="wing-entry" key={wing}><span className="wing-number">{String(index + 1).padStart(2, "0")}</span><div><h2>{wing}</h2><p>A collection of rooms to explore</p><div className="door-list">{rooms.filter((item) => item.wing === wing && !item.system).map((item) => <button key={item.id} onClick={() => onOpen(item.id)}><span>{item.symbol}</span>{item.name}<b>↗</b></button>)}</div></div></section>)}
+    {wings.filter((wing) => wing !== "The Keeper’s Private Quarters" && wing !== "House Services").map((wing, index) => <section className="wing-entry" key={wing}><span className="wing-number">{String(index + 1).padStart(2, "0")}</span><div><h2>{wing}</h2><p>A collection of rooms to explore</p><div className="door-list">{rooms.filter((item) => item.wing === wing && !item.system && item.id !== "entrance").map((item) => <button key={item.id} onClick={() => onOpen(item.id)}><span>{item.symbol}</span>{item.name}<b>↗</b></button>)}</div></div></section>)}
     <p className="bottom-note">✧ Some doors are being carefully restored before they open again. ✧</p>
   </div>;
 }
