@@ -11,3 +11,29 @@ button{font:inherit;cursor:pointer}.threshold{min-height:100vh;display:grid;grid
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .opening .door:first-child{transform:perspective(900px) rotateY(-104deg);transform-origin:left center;transition:transform 780ms cubic-bezier(.2,.72,.25,1)}.opening .door:last-child{transform:perspective(900px) rotateY(104deg);transform-origin:right center;transition:transform 780ms cubic-bezier(.2,.72,.25,1)}.door{transition:transform 780ms cubic-bezier(.2,.72,.25,1)}.enter:disabled{opacity:.7;cursor:wait}
 @media(prefers-reduced-motion:reduce){.opening .door:first-child,.opening .door:last-child{transition-duration:1ms}}
+
+/* Each House light changes the architecture, paper, navigation and ink together. */
+.theme-daylight .room-stage{background:radial-gradient(ellipse at 50% 0%,#fff8d6 0,transparent 44%),linear-gradient(145deg,#f1efdc,#dce1ca 62%,#c6c9ad);color:#34392d}
+.theme-daylight .directory{background:linear-gradient(180deg,#3d4939,#29352c 70%,#1e2a23)}
+.theme-daylight .room-stage:before{border-color:#9b9b6a66}
+.theme-daylight .room-kicker,.theme-daylight .chapter{color:#68704f}
+.theme-daylight .welcome-title h1,.theme-daylight .room-content h1,.theme-daylight .wing-entry h2{color:#394332}
+.theme-daylight .room-intro,.theme-daylight .wing-entry p,.theme-daylight .restoration-note,.theme-daylight .bottom-note{color:#626b51}
+.theme-daylight .door-list button{color:#48543b;border-color:#89916d66}
+.theme-twilight .room-stage{background:radial-gradient(ellipse at 50% 0%,#f4efff 0,transparent 48%),linear-gradient(145deg,#e9e7f4,#d8d9ed 62%,#bec4df);color:#30304b}
+.theme-twilight .directory{background:linear-gradient(180deg,#292b49,#202440 70%,#171a31)}
+.theme-twilight .room-stage:before{border-color:#8f8fb866}
+.theme-twilight .room-kicker,.theme-twilight .chapter{color:#62648c}
+.theme-twilight .welcome-title h1,.theme-twilight .room-content h1,.theme-twilight .wing-entry h2{color:#30304b}
+.theme-twilight .room-intro,.theme-twilight .wing-entry p,.theme-twilight .restoration-note,.theme-twilight .bottom-note{color:#555879}
+.theme-twilight .door-list button{color:#414568;border-color:#898bb566}
+.theme-observatory .room-stage{background:radial-gradient(ellipse at 50% 0%,#4a5378 0,transparent 50%),linear-gradient(145deg,#273451,#1b2742 62%,#121b32);color:#e7e9f7}
+.theme-observatory .directory{background:linear-gradient(180deg,#1e2b47,#18233c 70%,#10172b)}
+.theme-observatory .room-stage:before{border-color:#b5b0d566}
+.theme-observatory .room-kicker,.theme-observatory .chapter{color:#c4cbeA}
+.theme-observatory .welcome-title h1,.theme-observatory .room-content h1,.theme-observatory .wing-entry h2{color:#e2defb}
+.theme-observatory .room-intro,.theme-observatory .wing-entry p,.theme-observatory .restoration-note,.theme-observatory .bottom-note{color:#e7e9f7}
+.theme-observatory .door-list button{color:#e7e9f7;border-color:#aeb5d866}
+.theme-observatory .wing-number,.theme-observatory .engraving,.theme-observatory .engraving i{color:#c5bfdc}
+.theme-observatory .engraving i{background:#b9b5d866}
+.theme-observatory .insignia{color:#e2d2a9;border-color:#b9a77d}
