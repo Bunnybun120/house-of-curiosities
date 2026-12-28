@@ -10,16 +10,23 @@ export default function App() {
     return themes.includes(saved as Theme) ? saved as Theme : "candlelight";
   });
   const [entered, setEntered] = useState(false);
+  const [opening, setOpening] = useState(false);
   const [activeRoom, setActiveRoom] = useState("directory");
   const [directoryOpen, setDirectoryOpen] = useState(true);
   const room = rooms.find((item) => item.id === activeRoom) ?? rooms[1];
+
+  function enterHouse() {
+    if (opening) return;
+    setOpening(true);
+    window.setTimeout(() => { setEntered(true); setActiveRoom("directory"); setOpening(false); }, 820);
+  }
 
   function chooseTheme(next: Theme) {
     setTheme(next);
     localStorage.setItem("hocc.theme", next);
   }
 
-  return <div className={"estate theme-" + theme}>
+  return <div className={"estate theme-" + theme + (opening ? " opening" : "")}>
     {!entered ? <main className="threshold">
       <section className="threshold-copy">
         <p className="eyebrow">A PRIVATE MUSEUM · AN OPEN-ENDED ESTATE</p>
@@ -39,7 +46,7 @@ export default function App() {
           </div>
         </div></div>
         <div className="plaque">H · O · C · C</div>
-        <button className="enter" onClick={() => { setEntered(true); setActiveRoom("directory"); }}>OPEN THE HOUSE <span>✧</span></button>
+        <button className="enter" onClick={enterHouse} disabled={opening}>OPEN THE HOUSE <span>✧</span></button>
       </section>
       <p className="threshold-note">PLEASE MIND THE DUST. SOME OF IT IS HISTORICAL.</p>
     </main> : <>
