@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { rooms, wings, type Room } from "./rooms";
+import { VisitorRoom } from "./rooms/VisitorRooms";
 
 type Theme = "candlelight" | "daylight" | "twilight" | "observatory";
 const themes: Theme[] = ["candlelight", "daylight", "twilight", "observatory"];
@@ -62,7 +63,7 @@ export default function App() {
         </aside>
         <main className="room-stage">
           <div className="room-kicker"><span>THE HOUSE OF COLLECTED CURIOSITIES</span><span>{room.wing.toUpperCase()}</span></div>
-          {activeRoom === "directory" ? <Directory onOpen={setActiveRoom} /> : <RoomIntroduction room={room} />}
+          {activeRoom === "directory" ? <Directory onOpen={setActiveRoom} /> : ["message-board", "little-lantern-cafe", "chatroom", "reading-room"].includes(activeRoom) ? <VisitorRoom roomId={activeRoom} /> : <RoomIntroduction room={room} />}
         </main>
       </div>
       <footer className="footer"><span>ESTABLISHED IN PERPETUITY</span><span>✧ A LIVING ARCHIVE ✧</span><span>THE COLLECTOR'S ESTATE</span></footer>
